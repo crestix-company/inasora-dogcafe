@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ドッグラン | 稲空 DogCafe</title>
+  <meta name="description" content="稲空DogCafeのヘルスケア型ドッグラン。小型犬から超大型犬まで遊べるランで、アジリティ・フィットネス・プール・整体など6つの柱で愛犬の体と心をサポート。グッドラン登録でご利用いただけます。">
+  <meta property="og:title" content="ドッグラン | 稲空 DogCafe">
+  <meta property="og:description" content="愛犬の健康を丸ごと支えるヘルスケア型ドッグラン。小型犬から超大型犬まで対応。">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ドッグランページ追加スタイル */
+    .dogrun-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .dogrun-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .dogrun-logo-img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-deep);
+      object-fit: contain;
+      background: var(--white);
+      padding: 24px;
+    }
+
+    .dogrun-sns-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #f77737);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(131,58,180,0.3);
+      text-decoration: none;
+    }
+
+    .dogrun-sns-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(131,58,180,0.4);
+      color: var(--white);
+    }
+
+    .dogrun-features-detail {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .dogrun-feature-detail-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(2, 205, 222, 0.1);
+      transition: var(--transition);
+      border: 1px solid rgba(2, 205, 222, 0.12);
+    }
+
+    .dogrun-feature-detail-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-tiffany);
+    }
+
+    .dogrun-feature-card-header {
+      background: linear-gradient(135deg, var(--tiffany-deeper), var(--tiffany));
+      padding: 24px 22px 18px;
+      color: var(--white);
+    }
+
+    .dogrun-feature-card-num {
+      font-family: var(--font-main);
+      font-size: 2rem;
+      font-weight: 300;
+      opacity: 0.5;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .dogrun-feature-card-title {
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .dogrun-feature-card-body {
+      padding: 20px 22px;
+      font-size: 0.86rem;
+      color: var(--text-mid);
+      line-height: 2;
+    }
+
+    .dogrun-feature-card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--tiffany);
+      background: var(--tiffany-pale);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .guide-section.section {
+      padding: 100px 40px 20px;
+      background: var(--tiffany-pale);
+    }
+
+    .pillars-section.section {
+      padding-top: 40px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 50px auto 0;
+    }
+
+    .guide-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: 0 4px 24px rgba(2, 205, 222, 0.1);
+      border: 1px solid rgba(2, 205, 222, 0.15);
+    }
+
+    .guide-card-title {
+      font-family: var(--font-main);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--tiffany-deeper);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--tiffany-pale);
+    }
+
+    .guide-card-body {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 2.1;
+    }
+
+    .guide-card-body strong {
+      color: var(--tiffany-deeper);
+      font-weight: 700;
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--tiffany-pale);
+      border-radius: var(--radius-sm);
+    }
+
+    .guide-step-num {
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--tiffany);
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guide-step-text {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    .goodrun-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--tiffany-deeper), var(--tiffany));
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+      box-shadow: var(--shadow-tiffany);
+      text-decoration: none;
+      margin-top: 20px;
+    }
+
+    .goodrun-link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-deep);
+      color: var(--white);
+    }
+
+    .vision-section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .dogrun-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .dogrun-features-detail {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .guide-section.section {
+        padding: 70px 20px 20px;
+      }
+
+      .pillars-section.section {
+        padding-top: 30px;
+      }
+
+      .dogrun-sns-btn,
+      .goodrun-link-btn {
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 12px 20px;
+        font-size: 0.8rem;
+        justify-content: center;
+      }
+
+      .guide-card {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .dogrun-features-detail {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dogrun-features-detail {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================
+       HEADER
+       =================================== -->
+  <header class="site-header" id="site-header">
+    <a href="index.html" class="header-logo" aria-label="稲空 DogCafe">
+      <img src="img/ドッグラン　ロゴ.jpg" alt="稲空 DogCafe ロゴ" onerror="this.style.display='none'">
+    </a>
+
+    <nav class="nav-desktop" aria-label="グローバルナビゲーション">
+      <a href="index.html">TOP</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#cafe">CAFE</a>
+      <a href="index.html#menu">MENU</a>
+      <a href="dogrun.html" class="active">DOG RUN</a>
+      <a href="index.html#access">ACCESS</a>
+      <a href="index.html#access" class="nav-btn-reserve">RESERVE</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="nav-mobile" id="nav-mobile" aria-label="モバイルナビゲーション">
+    <a href="index.html">TOP</a>
+    <a href="index.html#about">ABOUT</a>
+    <a href="index.html#cafe">CAFE</a>
+    <a href="index.html#menu">MENU</a>
+    <a href="dogrun.html">DOG RUN</a>
+    <a href="index.html#access">ACCESS</a>
+    <a href="index.html#access" class="mobile-reserve">ご予約</a>
+  </nav>
+
+  <main>
+
+    <!-- ===================================
+         HERO
+         =================================== -->
+    <section class="hero" aria-label="ドッグランヒーロービジュアル">
+      <div class="hero-bg">
+        <img src="img/HERO.png" alt="稲空 DogCafe 店舗イメージ" class="hero-bg-img">
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">ヘルスケア型<br><span>ドッグラン</span></h1>
+        <p class="hero-subtitle">
+          単に走れるだけのただのドッグランは作りません。<br>
+          愛犬の健康を丸ごと支える、6つの柱。
+        </p>
+
+
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span>SCROLL</span>
+      </div>
+    </section>
+
+    <!-- ===================================
+         INTRO
+         =================================== -->
+    <section class="section bg-white" id="dogrun-detail" aria-label="ドッグラン概要">
+      <div class="paw-decor pd-1"></div>
+      <div class="paw-decor pd-2"></div>
+      <div class="paw-decor pd-3"></div>
+      <div class="section-inner">
+        <div class="dogrun-intro-grid">
+          <div class="dogrun-logo-wrap fade-up">
+            <img src="img/ドッグラン　ロゴ.jpg" alt="稲空 ドッグラン ロゴ" class="dogrun-logo-img">
+            <a href="https://www.instagram.com/drema.k_fit/" target="_blank" rel="noopener noreferrer" class="dogrun-sns-btn" id="btn-dogrun-instagram" aria-label="ドッグランInstagramを開く">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              Instagram @drema.k_fit
+            </a>
+          </div>
+
+          <div class="fade-up">
+            <span class="section-label">Dog Run</span>
+            <h2 class="section-title">ドッグランについて</h2>
+            <div class="section-divider"></div>
+            <p class="section-desc" style="margin-bottom:24px;">
+              稲空DogCafeのドッグランは、小型犬から超大型犬まで、すべての愛犬が思いっきり楽しめる広大なランです。
+            </p>
+            <p class="section-desc">
+              「通うほど、愛犬が健康に、元気になっていく、そんな場所を作りたい。」というオーナーの思いから生まれた
+              <strong style="color:var(--tiffany-deeper);">ヘルスケア型ドッグラン</strong>。
+              走るだけでなく、フィットネス・水泳・整体・シャンプーなど、愛犬の健康を多角的にサポートします。
+            </p>
+
+            <div class="owner-message" style="margin-top:30px;">
+              <p>
+                単に走れるだけのただのドッグランは作りません。<br>
+                愛犬の健康を丸ごと支える場所を目指して。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================
+         GUIDE / GOODRUN
+         =================================== -->
+    <section class="guide-section section" id="guide" aria-label="ご利用ガイド">
+      <div class="paw-decor pd-2"></div>
+      <div class="paw-decor pd-3"></div>
+      <div class="paw-decor pd-5"></div>
+      <div style="max-width:1100px;margin:0 auto;position:relative;z-index:1;">
+        <span class="section-label">Guide</span>
+        <h2 class="section-title">ご利用ガイド</h2>
+        <div class="section-divider"></div>
+
+        <div class="guide-grid">
+          <!-- Goodrun Registration -->
+          <div class="guide-card fade-up">
+            <h3 class="guide-card-title">グッドラン登録について</h3>
+            <div class="guide-card-body">
+              <p>稲空DogCafeのドッグランをご利用いただくには、<strong>グッドラン</strong>への事前登録が必要です。</p>
+
+              <div class="guide-steps">
+                <div class="guide-step">
+                  <div class="guide-step-num">1</div>
+                  <div class="guide-step-text"><strong>グッドランへアクセス</strong><br>下記のボタンからグッドランの登録ページへ</div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-step-num">2</div>
+                  <div class="guide-step-text"><strong>アカウント登録</strong><br>メールアドレスと基本情報を入力して登録</div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-step-num">3</div>
+                  <div class="guide-step-text"><strong>狂犬病証明書の登録</strong><br>愛犬の狂犬病予防接種証明書をアップロード</div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-step-num">4</div>
+                  <div class="guide-step-text"><strong>登録完了・ご来店</strong><br>登録完了後、ドッグランをご利用いただけます</div>
+                </div>
+              </div>
+
+              <a href="https://goodrun.jp/guide/dogrun" target="_blank" rel="noopener noreferrer" class="goodrun-link-btn" id="btn-goodrun" aria-label="グッドラン登録ページへ">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                グッドランに登録する
+              </a>
+            </div>
+          </div>
+
+          <!-- Rules -->
+          <div class="guide-card fade-up">
+            <h3 class="guide-card-title">ご利用にあたって</h3>
+            <div class="guide-card-body">
+              <div class="guide-steps">
+                <div class="guide-step">
+                  <div class="guide-step-num" style="background:var(--tiffany-deeper);">!</div>
+                  <div class="guide-step-text"><strong>狂犬病予防接種証明書</strong><br>グッドランへの登録時に証明書が必要です。最新の証明書をご準備ください。</div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-step-num" style="background:var(--tiffany-deeper);">!</div>
+                  <div class="guide-step-text"><strong>全犬種対応</strong><br>小型犬から超大型犬まで楽しんでいただけます。</div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-step-num" style="background:var(--tiffany-deeper);">!</div>
+                  <div class="guide-step-text"><strong>ご予約推奨</strong><br>事前のご予約をお勧めします。お電話またはInstagram DMにてご連絡ください。</div>
+                </div>
+                <div class="guide-step">
+                  <div class="guide-step-num" style="background:var(--tiffany-deeper);">!</div>
+                  <div class="guide-step-text"><strong>駐車場完備</strong><br>専用駐車場をご利用いただけます。</div>
+                </div>
+              </div>
+
+              <p style="margin-top:16px;font-size:0.82rem;color:var(--text-mid);">
+                ご不明な点はお電話またはInstagramにてお気軽にお問い合わせください。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================
+         6 PILLARS DETAIL
+         =================================== -->
+    <section class="section bg-tiffany pillars-section" aria-label="6つの柱">
+      <div class="paw-decor pd-1"></div>
+      <div class="paw-decor pd-4"></div>
+      <div class="paw-decor pd-6"></div>
+      <div class="section-inner">
+        <div class="text-center" style="margin-bottom:10px;">
+          <span class="section-label" style="color:rgba(255,255,255,0.7);">6 Pillars</span>
+          <h2 class="section-title section-title-white">6つの柱で愛犬をサポート</h2>
+          <div class="section-divider" style="margin:0 auto;"></div>
+        </div>
+
+        <div class="pillars-grid" style="margin-top:50px;">
+          <div class="pillar-card fade-up">
+            <div class="pillar-num">01</div>
+            <div class="pillar-card-content">
+              <div class="pillar-title">アジリティ</div>
+              <div class="pillar-sub">思いっきり走る<br>広大なランで全力疾走</div>
+              <span class="pillar-tag">全犬種・全サイズ対応</span>
+            </div>
+          </div>
+          <div class="pillar-card fade-up">
+            <div class="pillar-num">02</div>
+            <div class="pillar-card-content">
+              <div class="pillar-title">フィットネス</div>
+              <div class="pillar-sub">筋力・体力をつける<br>犬の整体・フィットネス指導</div>
+              <span class="pillar-tag">専門トレーニング</span>
+            </div>
+          </div>
+          <div class="pillar-card fade-up">
+            <div class="pillar-num">03</div>
+            <div class="pillar-card-content">
+              <div class="pillar-title">プール</div>
+              <div class="pillar-sub">関節・足腰にやさしい水泳<br>低衝撃エクササイズ</div>
+              <span class="pillar-tag">水中運動</span>
+            </div>
+          </div>
+          <div class="pillar-card fade-up">
+            <div class="pillar-num">04</div>
+            <div class="pillar-card-content">
+              <div class="pillar-title">整体</div>
+              <div class="pillar-sub">ドッグマッサージ<br>体のコンディションを整える</div>
+              <span class="pillar-tag">将来実施予定</span>
+            </div>
+          </div>
+          <div class="pillar-card fade-up">
+            <div class="pillar-num">05</div>
+            <div class="pillar-card-content">
+              <div class="pillar-title">清潔</div>
+              <div class="pillar-sub">セルフシャンプー・トリミング<br>運動後のケアも万全</div>
+              <span class="pillar-tag">将来実施予定</span>
+            </div>
+          </div>
+          <div class="pillar-card fade-up">
+            <div class="pillar-num">06</div>
+            <div class="pillar-card-content">
+              <div class="pillar-title">健康食</div>
+              <div class="pillar-sub">愛犬の体を考えたフードメニュー<br>無添加手作りにこだわる</div>
+              <span class="pillar-tag">無添加・手作り</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 装飾用足跡 -->
+    <div class="footsteps-decor" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- ===================================
+         FUTURE VISION
+         =================================== -->
+    <section class="section bg-white" id="vision" aria-label="今後のビジョン">
+      <div class="paw-decor pd-1"></div>
+      <div class="paw-decor pd-4"></div>
+      <div class="paw-decor pd-6"></div>
+      <div class="section-inner">
+        <div class="vision-section-header fade-up">
+          <span class="section-label">Future Vision</span>
+          <h2 class="section-title">今後注力していきたいこと</h2>
+          <div class="section-divider" style="margin:0 auto;"></div>
+          <p class="section-desc" style="margin:20px auto 0;text-align:center;">
+            稲空DogCafeは、愛犬との新しいコミュニティの場として進化し続けます。
+          </p>
+        </div>
+
+        <div class="vision-cards">
+          <div class="vision-card fade-up">
+            <div class="vision-card-tag">Community</div>
+            <div class="vision-card-title">オフ会の貸し切り・グループ利用</div>
+            <div class="vision-card-body">
+              仲間で楽しんでいける場として、オフ会やグループでの貸し切り利用を積極的にサポート。
+              愛犬仲間とのコミュニティ形成の場を提供します。
+            </div>
+          </div>
+          <div class="vision-card fade-up">
+            <div class="vision-card-tag">Health Care</div>
+            <div class="vision-card-title">犬の整体・フィットネス指導</div>
+            <div class="vision-card-body">
+              専門的な知識を持つスタッフによる犬の整体・フィットネス指導を実施予定。
+              愛犬の体の状態を整え、より健康的な毎日をサポートします。
+            </div>
+          </div>
+          <div class="vision-card fade-up">
+            <div class="vision-card-tag">Grooming</div>
+            <div class="vision-card-title">セルフシャンプー</div>
+            <div class="vision-card-body">
+              ドッグランでたっぷり遊んだ後、そのままセルフシャンプーでスッキリ清潔に。
+              専用設備を整え、飼い主さんが自分でシャンプーできる環境を提供予定です。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================
+         RESERVATION
+         =================================== -->
+    <section class="section bg-pale" id="contact" aria-label="お問い合わせ・ご予約">
+      <div class="paw-decor pd-2"></div>
+      <div class="paw-decor pd-4"></div>
+      <div class="paw-decor pd-5"></div>
+      <div class="section-inner">
+        <div class="reserve-box fade-up">
+          <h2>ご予約・お問い合わせ</h2>
+          <p>
+            ドッグランのご予約・お問い合わせはお電話または<br>
+            Instagram（@dog.cafe___inasora）のDMにてお受けしております。
+          </p>
+          <div class="reserve-btns">
+            <a href="tel:0480537248" class="reserve-btn reserve-btn-phone" id="btn-dogrun-phone">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12 19.79 19.79 0 0 1 1.16 3.28 2 2 0 0 1 3.12 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg>
+              0480-53-7248
+            </a>
+            <a href="https://www.instagram.com/dog.cafe___inasora/" target="_blank" rel="noopener noreferrer" class="reserve-btn reserve-btn-instagram" id="btn-dogrun-ig">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              Instagram DM
+            </a>
+            <a href="dogrun.html#guide" class="reserve-btn reserve-btn-instagram" id="btn-goodrun-guide" style="border-color:rgba(255,255,255,0.5);">
+              グッドランへ登録
+            </a>
+          </div>
+          <div class="reserve-note">Instagram: @dog.cafe___inasora / ドッグラン: @drema.k_fit</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================
+       FOOTER
+       =================================== -->
+  <footer class="site-footer" aria-label="フッター">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <img src="img/ドッグラン　ロゴ.jpg" alt="稲空 ドッグラン ロゴ" class="footer-brand-logo" onerror="this.src='img/カフェ　ロゴ.jpg'">
+          <p class="footer-brand-desc">
+            愛犬の健康を丸ごと支えるヘルスケア型ドッグラン。<br>
+            小型犬から超大型犬まで、すべての愛犬をお迎えします。<br>
+            稲空DogCafe ドッグラン Instagram: @drema.k_fit
+          </p>
+          <div class="footer-sns" style="flex-direction:column;gap:8px;">
+            <a href="https://www.instagram.com/drema.k_fit/" target="_blank" rel="noopener noreferrer" id="footer-dogrun-sns" aria-label="ドッグランInstagramを開く">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @drema.k_fit（ドッグラン）
+            </a>
+            <a href="https://www.instagram.com/dog.cafe___inasora/" target="_blank" rel="noopener noreferrer" id="footer-cafe-sns" aria-label="カフェInstagramを開く">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @dog.cafe___inasora（カフェ）
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-col-list">
+            <li><a href="index.html">TOP</a></li>
+            <li><a href="index.html#about">ABOUT</a></li>
+            <li><a href="index.html#cafe">CAFE</a></li>
+            <li><a href="index.html#menu">MENU</a></li>
+            <li><a href="dogrun.html">DOG RUN</a></li>
+            <li><a href="index.html#access">ACCESS</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Info</div>
+          <ul class="footer-col-list">
+            <li><span>〒347-0022 埼玉県加須市水深797-6</span></li>
+            <li><span>TEL: 0480-53-7248</span></li>
+            <li><span>営業時間: 11:00〜17:00</span></li>
+            <li><span>定休日: 毎週金曜日</span></li>
+            <li><span>最寄り: 東武伊勢崎線 花崎駅</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 稲空 DogCafe. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Instagram Button -->
+  <a href="https://www.instagram.com/dog.cafe___inasora/" target="_blank" rel="noopener noreferrer" class="instagram-floating-btn" aria-label="Instagramを開く">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
