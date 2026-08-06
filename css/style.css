@@ -1561,7 +1561,7 @@ ul { list-style: none; }
   display: inline-block;
   width: 56px;
   height: 56px;
-  background: url('../img/足跡.png') no-repeat center/contain;
+  background: url('../img/足跡2.png') no-repeat center/contain;
   margin-right: 16px;
   vertical-align: -10px;
   /* 白背景用にはロゴのメインカラー(#02CDDE)に着色 */
@@ -1587,7 +1587,7 @@ ul { list-style: none; }
   right: 20px;
   width: 140px;
   height: 140px;
-  background: url('../img/足跡.png') no-repeat center/contain;
+  background: url('../img/足跡2.png') no-repeat center/contain;
   opacity: 0.04;
   pointer-events: none;
   filter: invert(59%) sepia(93%) saturate(1478%) hue-rotate(143deg) brightness(97%) contrast(101%);
@@ -1608,7 +1608,7 @@ ul { list-style: none; }
   display: inline-block;
   width: 28px;
   height: 28px;
-  background: url('../img/足跡.png') no-repeat center/contain;
+  background: url('../img/足跡2.png') no-repeat center/contain;
   opacity: 0.55;
   filter: none; /* フッター背景は青なので白足跡 */
 }
@@ -1635,7 +1635,7 @@ ul { list-style: none; }
 
 .footsteps-decor span:nth-child(1),
 .footsteps-decor span:nth-child(4) {
-  background-image: url('../img/足跡.png');
+  background-image: url('../img/足跡2.png');
 }
 
 .footsteps-decor span:nth-child(2) {
@@ -1689,10 +1689,10 @@ ul { list-style: none; }
 }
 
 /* 位置・サイズ・角度・足跡の種類のバリエーション */
-.pd-1 { top: 12%; left: 4%; transform: rotate(18deg) scale(0.9); background-image: url('../img/足跡.png'); }
+.pd-1 { top: 12%; left: 4%; transform: rotate(18deg) scale(0.9); background-image: url('../img/足跡2.png'); }
 .pd-2 { top: 35%; right: 6%; transform: rotate(-22deg) scale(1.2); background-image: url('../img/足跡2.png'); }
 .pd-3 { bottom: 18%; left: 8%; transform: rotate(40deg) scale(0.85); background-image: url('../img/足跡3.png'); }
-.pd-4 { bottom: 30%; right: 3%; transform: rotate(-12deg) scale(1.05); background-image: url('../img/足跡.png'); }
+.pd-4 { bottom: 30%; right: 3%; transform: rotate(-12deg) scale(1.05); background-image: url('../img/足跡2.png'); }
 .pd-5 { top: 22%; right: 14%; transform: rotate(45deg) scale(0.8); background-image: url('../img/足跡2.png'); }
 .pd-6 { bottom: 8%; left: 16%; transform: rotate(-35deg) scale(1.15); background-image: url('../img/足跡3.png'); }
 
