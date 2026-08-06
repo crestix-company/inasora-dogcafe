@@ -736,6 +736,13 @@ ul { list-style: none; }
   line-height: 2;
 }
 
+.cafe-feature-body small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
 /* --- Food Photo Gallery --- */
 .food-gallery-wrap {
   width: 100%;
@@ -981,6 +988,10 @@ ul { list-style: none; }
   letter-spacing: 0.05em;
 }
 
+.reserve-box h2 span {
+  display: inline-block;
+}
+
 .reserve-box p {
   font-size: 0.9rem;
   color: rgba(255,255,255,0.85);
@@ -1032,6 +1043,25 @@ ul { list-style: none; }
   background: rgba(255,255,255,0.15);
   border-color: var(--white);
   transform: translateY(-2px);
+}
+
+.reserve-btn-booking {
+  background: var(--white);
+  color: var(--tiffany-deeper);
+  box-shadow: 0 4px 20px rgba(255,255,255,0.3);
+}
+
+.reserve-btn-booking:hover {
+  background: var(--tiffany-pale);
+  color: var(--tiffany-deeper);
+  transform: translateY(-2px);
+}
+
+.guide-inline-link {
+  color: var(--tiffany-deeper);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .reserve-note {
@@ -1337,6 +1367,14 @@ ul { list-style: none; }
   .hero-content { 
     padding: 100px 20px 70px;
     transform: translateY(-50px);
+  }
+
+  .hero-cta--below-dog {
+    transform: translateY(100px);
+  }
+
+  .hero-cta--below-dog:hover {
+    transform: translateY(97px);
   }
 
   .section { padding: 70px 20px; }
