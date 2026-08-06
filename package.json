@@ -4,10 +4,8 @@
   "private": true,
   "description": "稲空 DogCafe 公式サイト",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "predev": "npm run build",
-    "dev": "wrangler pages dev dist",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name inasora-dogcafe"
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy . --project-name inasora-dogcafe"
   },
   "devDependencies": {
     "wrangler": "4.119.0"

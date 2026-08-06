@@ -8,8 +8,8 @@ Cloudflareの「Workers & Pages」からこのGitHubリポジトリを接続し�
 
 - Production branch: `main`
 - Framework preset: `None`
-- Build command: `npm run build`
-- Build output directory: `dist`
+- Build command: 空欄
+- Build output directory: `.`
 - Root directory: 空欄（リポジトリ直下）
 
 以後は`main`ブランチへプッシュすると自動で公開されます。
